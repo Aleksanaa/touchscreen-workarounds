@@ -1,0 +1,16 @@
+# Nix
+.direnv/
+result
+result-*
+.envrc
+
+# --- Python (Nix-specific & General) ---
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments (Even if Nix manages them, tools might create these)
+.venv/
+venv/
+ENV/
