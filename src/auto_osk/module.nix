@@ -53,12 +53,7 @@ in
         ";
       };
 
-      wvkbdPackage = lib.mkPackageOption pkgs "wvkbd" {
-        description = ''
-          Package to use for wvkbd. Use wvkbd-deskintl in this flake to get
-          better support on tablets.
-        '';
-      };
+      wvkbdPackage = lib.mkPackageOption pkgs "wvkbd" { };
 
       wvkbdArgs = lib.mkOption {
         type =
@@ -73,7 +68,7 @@ in
           bg = "1e1e2e";
           fg = "45475a";
           fg-sp = "313244";
-          text = "cdd64f";
+          text = "cdd6f4";
           text-sp = "bac2de";
           press = "9399b2";
           press-sp = "7f849c";

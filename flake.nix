@@ -10,12 +10,16 @@
     systems = [ "x86_64-linux" "aarch64-linux" ];
     perSystem = { pkgs, system, ... }: {
       packages = {
-        wvkbd-deskintl = pkgs.wvkbd.overrideAttrs {
+        wvkbd-deskintl = pkgs.wvkbd.overrideAttrs (prev: {
           postPatch = ''
             substituteInPlace config.mk \
               --replace-fail 'LAYOUT = mobintl' 'LAYOUT = deskintl'
           '';
-        };
+
+          meta = prev.meta // {
+            mainProgram = "wvkbd-deskintl";
+          };
+        });
         auto_osk = pkgs.callPackage ./src/auto_osk/package.nix { };
       };
       devShells = {
