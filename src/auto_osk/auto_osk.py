@@ -169,7 +169,6 @@ class AutoOSK:
                     if (
                         not self.connected_keyboards
                         and self.input_method_active
-                        and not self.is_active
                     ):
                         print("Keyboard removed while input active -> Showing OSK")
                         self.show_osk()
@@ -181,12 +180,16 @@ class AutoOSK:
             self.input_method_active = True
             if self.connected_keyboards:
                 print("Ignored activation: Physical keyboard present")
-            elif self.pending_action == "hide":
-                print(
-                    "Jitter detected (deactivate -> activate), keeping keyboard shown"
-                )
-                self.pending_action = None
-            elif not self.is_active and self.pending_action != "show":
+            elif self.pending_action != "show":
+                if self.pending_action == "hide":
+                    print(
+                        "Jitter detected (deactivate -> activate), ensuring keyboard is shown"
+                    )
+                elif self.is_active:
+                    print(
+                        "Input activation while already active -> ensuring keyboard is shown"
+                    )
+
                 self.pending_action = "show"
                 self.action_deadline = time.time() + self.debounce_delay
 
