@@ -1,0 +1,61 @@
+diff --git a/keyboard.c b/keyboard.c
+index d650518..36badc9 100644
+--- a/keyboard.c
++++ b/keyboard.c
+@@ -533,6 +533,9 @@ kbd_press_key(struct kbd *kb, struct key *k, uint32_t time)
+         if (kb->print || kb->print_intersect)
+             kbd_print_key_stdout(kb, k);
+         break;
++    case Hide:
++        hide();
++        break;
+     default:
+         break;
+     }
+diff --git a/keyboard.h b/keyboard.h
+index 2bf2e1b..c51a001 100644
+--- a/keyboard.h
++++ b/keyboard.h
+@@ -22,6 +22,7 @@ enum key_type {
+ 	Layout,  // Layout switch to a specific layout
+ 	BackLayer, // Layout switch to the layout that was previously active
+ 	NextLayer, // Layout switch to the next layout in the layers sequence
++	Hide,      // For hiding the keyboard
+ 	Compose,   // Compose modifier key, switches to a specific associated layout
+ 	           // upon next keypress
+ 	EndRow,    // Incidates the end of a key row
+@@ -151,6 +152,8 @@ void kbd_switch_layout(struct kbd *kb, struct layout *l, size_t layer_index);
+ void create_and_upload_keymap(struct kbd *kb, const char *name,
+                               uint32_t comp_unichr, uint32_t comp_shift_unichr);
+ 
++void hide(void);
++
+ #ifndef LAYOUT
+ #error "make sure to define LAYOUT"
+ #endif
+diff --git a/layout.deskintl.h b/layout.deskintl.h
+index b8d547e..8fb257c 100644
+--- a/layout.deskintl.h
++++ b/layout.deskintl.h
+@@ -225,7 +225,8 @@ static struct key keys_full[] = {
+   {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1},
+   {"", "", 0.0, EndRow},
+ 
+-  {"⌨͕", "⌨͔", 1.5, NextLayer, .scheme = 1},
++  {"󰌏", "󰌏", 0.5, Hide, 0},
++  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
+   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
+   {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1},
+   {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1},
+diff --git a/main.c b/main.c
+index c722c97..91f401a 100644
+--- a/main.c
++++ b/main.c
+@@ -121,7 +121,6 @@ static void layer_surface_closed(void *data,
+                                  struct zwlr_layer_surface_v1 *surface);
+ static void redimension_keyboard();
+ static void show();
+-static void hide();
+ 
+ /* event handlers */
+ static const struct wl_pointer_listener pointer_listener = {
