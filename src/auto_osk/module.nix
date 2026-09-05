@@ -106,7 +106,7 @@ in
 
     xdg.configFile."touchscreen-workarounds/auto_osk.json".text = builtins.toJSON {
       debounce_delay = cfg.debounce-delay;
-      ignore_keyboards = cfg.ignore-keyboards;
+      ignored_keyboards = cfg.ignore-keyboards;
       fcitx5_exec = "${cfg.fcitx5Package}/bin/fcitx5";
       wvkbd_exec = lib.getExe cfg.wvkbdPackage;
       wvkbd_args =

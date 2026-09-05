@@ -1,3 +1,4 @@
+import sys
 import subprocess
 import signal
 import time
@@ -5,6 +6,10 @@ import select
 import os
 import pyudev
 import json
+
+# stdout is block-buffered when it is a pipe (e.g. systemd journal), which
+# swallows all progress output until the buffer fills or the process exits.
+sys.stdout.reconfigure(line_buffering=True)
 
 
 class AutoOSK:
